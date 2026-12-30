@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SunSide – Which side of the bus or train is in the shade?</title>
+<!doctype html><html lang="en"><head>
+<meta name="google-site-verification" content="1fZGOngyc10GhNji2FY5BHYm948zZkH_xOYJt2K5nAM" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SunSide – Which side of the bus or train is in the shade?</title>
 <meta name="description" content="Find the shaded side of a bus or Vande Bharat train. Check where sunlight falls using your location, travel time and direction. Look inside before you pick a seat.">
 <link rel="canonical" href="https://pratapzz.github.io/SunSide/">
 <meta name="theme-color" content="#0b2b42">
@@ -14,6 +16,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"SunSide","url":"https://pratapzz.github.io/SunSide/","description":"Find the shaded side of your bus or train using your location, time and direction of travel.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Pratap Paul","url":"https://pratap-paul.pratappaul450.workers.dev/"}}
 </script>
 <link rel="stylesheet" href="style.css">
+</head><body>
 <header><strong><svg viewBox="0 0 44 40" width="43"><path stroke="#fa9600" stroke-width="3.6" stroke-linecap="round" d="M22 3v4M9 8l3 3M35 8l-3 3M3 20h4m30 0h4"/><path fill="#ffac10" d="M10 24a12 12 0 0 1 24 0Z"/><path stroke="#113755" stroke-width="3.5" stroke-linecap="round" d="M4 28h36M11 34h22"/></svg>SunSide</strong><button onclick="help.showModal()"><i data-i="CircleHelp"></i>How it works</button></header>
 <main>
 <div class="tabs"><button id="bus" class="on"><i data-i="BusFront"></i>Bus</button><button id="train"><i data-i="TrainFront"></i>Train</button></div>
@@ -42,4 +45,4 @@
 <dialog id="place"><h2>Choose location</h2><div id="cities"></div><details><summary>Enter a different location</summary><form id="coordinates"><label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" required></label><button class="apply">Use location</button></form></details></dialog>
 <dialog id="timeBox"><h2>Trip time</h2><form id="schedule"><label id="zone"></label><input type="datetime-local" id="moment" required><button type="button" id="dawn">Preview sunrise</button><button class="apply">Set time</button></form></dialog>
 <dialog id="direction"><h2>Direction</h2><h3 id="angle"></h3><input type="range" min="0" max="359" id="range"><div id="points"></div><button class="apply" id="setDir">Set direction</button></dialog>
-<script src="icons.js"></script><script src="suncalc.js"></script><script src="app.js"></script><script type="module" src="view.js"></script></html>
+<script src="icons.js"></script><script src="suncalc.js"></script><script src="app.js"></script><script type="module" src="view.js"></script></body></html>
