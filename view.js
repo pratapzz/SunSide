@@ -164,7 +164,7 @@ let plane=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:conta
 plane.position.set(x,.012,z);plane.rotation.x=-Math.PI/2;ground.add(plane)}
 let isTrain=false,inside=false,panes=[]
 function build(train){
-isTrain=train;document.getElementById("train").lastChild.textContent="Train"
+isTrain=train
 panes=[]
 lightKey=""
 for(let g of [vehicle,ground]){g.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});g.clear()}
@@ -610,7 +610,7 @@ function sampleLayout(train){
  return layout
 }
 const layouts=[sampleLayout(false),sampleLayout(true)]
-explainLight(window.light.a,window.light.alt);showGuide()
+update()
 function explainLight(a,alt){
  const layout=layouts[+isTrain]
  let lit=layout.filter(v=>exposure(v,layout,isTrain?1.59:1.32,a,alt))
@@ -628,7 +628,19 @@ function explainLight(a,alt){
  id('why').textContent='All sample seats are shaded at this angle.'
  }
 }
-window.addEventListener('light-update',()=>explainLight(window.light.a,window.light.alt))
+let lastBearing=''
+window.addEventListener('light-update',()=>{
+ const {a,alt,heading,mode}=window.light
+ explainLight(a,alt)
+ const key=[mode,heading,isTrain].join()
+ if(mode!=='example'&&key!==lastBearing){
+ const desired=heading*Math.PI/180-Math.PI/2
+ target=desired+2*Math.PI*Math.round((yaw-desired)/(2*Math.PI))
+ stamp=null
+ }
+ lastBearing=key
+})
+update()
 function drawInside(){
  const {a,alt}=window.light,key=[a,alt,innerWidth,innerHeight,!!env.image].join()
  if(!dirty&&key===old&&Math.abs(aim-look)<.001)return
@@ -658,7 +670,7 @@ id('enter').onclick=()=>{
  dirty=true;inside=true;look=aim=0;setFacing(false)
  id('cabFoot').prepend(id('daybar'))
  id('inside').append(id('quick'))
- id('inside').hidden=false;id('cabName').textContent=isTrain?'Vande Bharat':'Bus'
+ id('inside').hidden=false;id('cabName').textContent=tr(isTrain?'Vande Bharat':'Bus')
  document.body.classList.add('riding');window.scrollTo(0,0)
 }
 id('outside').onclick=()=>{

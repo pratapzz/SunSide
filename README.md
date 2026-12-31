@@ -8,7 +8,7 @@
 
 ## Try a trip
 
-1. Choose **Bus** or **Train**. The first view is an example in Kolkata.
+1. Enter your starting city, destination, local departure time and duration. The estimate samples a direct path, so bends in the road or railway can change the result. Close the trip window to explore the Kolkata example. Choose **Bus** or **Train** and switch between English, Hindi and Bengali in Settings.
 2. Tap **Use my precise location** for your current position and time, or scroll down to choose a city and departure time.
 3. Tap the compass to set your direction. To follow turns with **Use compass**, hold your phone flat with its top edge pointing forward.
 4. Follow the gold arrow for sunlight and the green arrow for the suggested side. **Either side** means there is no clear advantage. **Both lit** means the model finds direct light on both sides.
@@ -29,7 +29,7 @@ These are illustrative cabins. Clouds, buildings, tinted glass, curtains, real s
 
 ## Privacy and requirements
 
-The location and heading calculations run in your browser. The app does not send coordinates to a server or include analytics. GitHub Pages serves the static files. No account or API key is required.
+The location and heading calculations run in your browser. GPS coordinates stay local. When you submit a city outside the built-in list, the typed name is sent to [Open-Meteo](https://open-meteo.com/) for a GeoNames lookup. There is no analytics script. GitHub Pages serves the static files. No account or API key is required.
 
 Use a current browser with WebGL 2 for the 3D scene. Phone location and compass features require permission and compatible hardware. Manual controls are available.
 
