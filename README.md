@@ -29,7 +29,7 @@ These are illustrative cabins. Clouds, buildings, tinted glass, curtains, real s
 
 ## Privacy and requirements
 
-The location and heading calculations run in your browser. GPS coordinates stay local. When you submit a city outside the built-in list, the typed name is sent to [Open-Meteo](https://open-meteo.com/) for a GeoNames lookup. There is no analytics script. Cloudflare serves the static files. No account or API key is required.
+The location and heading calculations run in your browser. GPS coordinates stay local. As you type, the app shows local suggestions immediately. After three characters and a short pause, the typed name is sent to [Open-Meteo](https://open-meteo.com/) for a GeoNames lookup. There is no analytics script. Cloudflare serves the static files. No account or API key is required.
 
 Use a current browser with WebGL 2 for the 3D scene. Phone location and compass features require permission and compatible hardware. Manual controls are available.
 

@@ -123,7 +123,7 @@ dialog label{font-size:.86rem;font-weight:650;display:block}
 #journey .apply{background:linear-gradient(#ffce60,#ffb73a);color:#122e43;min-height:46px;font-weight:700}
 #preferences>button:not(.close),#sensor2,#startCompass,article button{width:100%;margin:9px auto 0;min-height:43px;background:#eaf4fa}
 #preferences>button:hover,#sensor2:hover,#startCompass:hover{background:#d6eaf7}
-#matches{display:flex;max-height:116px;overflow:auto;flex-wrap:wrap;gap:5px}#matches button{font-size:.85rem;padding:7px 10px;text-align:left}
+
 #planMsg,#dirNote{font-size:.91rem;color:#93440c;margin:10px 0}
 #toast{position:fixed;z-index:18;top:14%;left:50%;transform:translateX(-50%);background:#0b2b42;color:white;padding:12px 17px;max-width:90vw;width:max-content;box-shadow:var(--soft);border-radius:16px}
 #report,#tripSummary{background:#e3f7ed;border-radius:18px;padding:16px;margin:15px 0;color:#06543e;line-height:1.6}
@@ -163,3 +163,9 @@ dialog label{font-size:.86rem;font-weight:650;display:block}
 #journey .pair input[type=datetime-local]{min-height:44px;max-width:100%;font-size:14px}
 #journey .pair{display:grid;grid-template-columns:minmax(0,1fr) 67px}
 #report,#tripSummary{overflow-wrap:anywhere}
+
+.cityField{position:relative;min-width:0}
+#matches{position:absolute;top:calc(100% - 7px);left:0;right:-50px;z-index:5;max-height:min(32dvh,224px);overflow:auto;overscroll-behavior:contain;background:white;border:1px solid #cbdfea;border-radius:14px;box-shadow:0 9px 22px #10345129;padding:4px}
+#matches button{display:block;width:100%;height:auto;min-height:44px;margin:0;background:white;color:#123952;border-radius:10px;font-size:.92rem;padding:10px 12px;text-align:left;white-space:normal}
+#matches button:hover,#matches button[aria-selected=true]{background:#e4f4ff;color:#005b91}
+#matches small{padding:10px}

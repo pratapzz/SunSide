@@ -55,9 +55,9 @@
 <div class="mini"><i data-i="Route"></i>SunSide<button id="langBtn" onclick="openSettings()"><i data-i="Languages"></i>English</button></div>
 <h2>Where are you going?</h2>
 <form id="plan">
-<div class="stops"><label>From<input id="origin" autocomplete="off" placeholder="Starting city" required></label><button id="here" type="button" aria-label="Use my precise location"><i data-i="LocateFixed"></i></button>
-<label>To<input id="dest" autocomplete="off" placeholder="Destination city" required></label><button type="button" id="swap" aria-label="Swap places"><i data-i="ArrowDownUp"></i></button></div>
-<div id="matches"></div>
+<div class="stops"><div class="cityField"><label>From<input id="origin" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" spellcheck="false" autocomplete="off" placeholder="Starting city" required></label><div id="matches" role="listbox" aria-live="polite"></div></div><button id="here" type="button" aria-label="Use my precise location"><i data-i="LocateFixed"></i></button>
+<div class="cityField"><label>To<input id="dest" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" spellcheck="false" autocomplete="off" placeholder="Destination city" required></label></div><button type="button" id="swap" aria-label="Swap places"><i data-i="ArrowDownUp"></i></button></div>
+
 <div class="pair"><label>Departure<input type="datetime-local" id="departure" required></label><label>Hours<input id="duration" type="number" inputmode="decimal" min="0.1" max="72" step="any" value="2" required></label></div>
 <small>Use local time at the starting city. Estimates assume a direct trip.</small>
 <p id="planMsg" role="status"></p>
@@ -74,7 +74,7 @@
 <p>Enter your starting city, destination, departure and travel time. The trip estimate compares sunlight on each side along a direct path. Actual roads, tracks and shade may differ.</p>
 <p>Hold your phone flat with the top pointing forward. Enable the compass to follow turns. Tap the dial to set a direction yourself.</p>
 <p>Gold points to the sun. Green suggests where to sit. Drag the sun to preview daylight. Tap the vehicle to look inside.</p>
-<p>GPS stays on this device. Unmatched typed cities are searched with Open-Meteo.</p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo · GeoNames</a></dialog>
+<p>GPS stays on this device. City names are sent to Open-Meteo as you type for suggestions.</p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo · GeoNames</a></dialog>
 <dialog data-nosnippet id="place"><h2>Choose location</h2><div id="cities"></div><details><summary>Enter a different location</summary><form id="coordinates"><label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" required></label><button class="apply">Use location</button></form></details></dialog>
 <dialog data-nosnippet id="timeBox"><h2>Trip time</h2><form id="schedule"><label id="zone"></label><input type="datetime-local" id="moment" required><button type="button" id="dawn">Preview sunrise</button><button class="apply">Set time</button></form></dialog>
 <dialog data-nosnippet id="direction"><h2>Direction</h2><button id="sensor2"><i data-i="Compass"></i>Use compass</button><p id="dirNote"></p><h3 id="angle"></h3><input type="range" min="0" max="359" id="range"><div id="points"></div><button class="apply" id="setDir">Set direction</button></dialog>

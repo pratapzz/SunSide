@@ -19,6 +19,7 @@ Use local time at the starting city. Estimates assume a direct trip.|शुर�
 Find my shaded side|छाँव वाली तरफ़ देखें|কোন পাশে ছায়া দেখুন
 View trip|यात्रा देखें|যাত্রা দেখুন
 Choose a city|शहर चुनें|শহর বাছুন
+No places found. Try another name.|कोई जगह नहीं मिली। दूसरा नाम आज़माएँ।|জায়গা পাওয়া যায়নি। অন্য নাম লিখুন।
 Searching…|खोज रहे हैं…|খোঁজা হচ্ছে…
 Try another city name or check your connection.|दूसरा शहर लिखें या इंटरनेट जाँचें।|অন্য শহরের নাম লিখুন বা ইন্টারনেট পরীক্ষা করুন।
 Choose two different places.|दो अलग जगह चुनें।|আলাদা দুটো স্থান দিন।
@@ -31,7 +32,7 @@ How it works|कैसे काम करता है|কীভাবে ক�
 Enter your starting city, destination, departure and travel time. The trip estimate compares sunlight on each side along a direct path. Actual roads, tracks and shade may differ.|शुरुआती शहर, गंतव्य, प्रस्थान और यात्रा का समय दें। सीधी यात्रा में दोनों तरफ़ की धूप की तुलना की जाती है। असली सड़क, पटरी और छाँव अलग हो सकती हैं।|যাত্রার শুরু, গন্তব্য, ছাড়ার সময় ও মোট সময় দিন। সরাসরি পথের দুই পাশে কতক্ষণ রোদ পড়বে তা তুলনা করা হয়। বাস্তবে রাস্তা, রেলপথ ও ছায়া আলাদা হতে পারে।
 Hold your phone flat with the top pointing forward. Enable the compass to follow turns. Tap the dial to set a direction yourself.|फ़ोन सपाट रखें और ऊपरी किनारा आगे की ओर करें। मोड़ के साथ दिशा बदलने के लिए कम्पास चालू करें। दिशा खुद चुनने के लिए डायल दबाएँ।|ফোন সমতল রেখে উপরের প্রান্ত সামনের দিকে রাখুন। মোড়ের সঙ্গে দিক বদলাতে কম্পাস চালু করুন। নিজে দিক বাছতে ডায়ালে চাপুন।
 Gold points to the sun. Green suggests where to sit. Drag the sun to preview daylight. Tap the vehicle to look inside.|सुनहरा तीर सूरज की तरफ़ और हरा तीर बैठने की तरफ़ दिखाता है। रोशनी देखने के लिए सूरज खिसकाएँ। अंदर देखने के लिए वाहन दबाएँ।|সোনালি তির সূর্যের দিক আর সবুজ তির বসার দিক দেখায়। আলো দেখতে সূর্য টানুন। ভিতর দেখতে গাড়িতে চাপুন।
-GPS stays on this device. Unmatched typed cities are searched with Open-Meteo.|जीपीएस इसी फ़ोन पर रहता है। सूची में न मिलने वाले शहर Open-Meteo पर खोजे जाते हैं।|জিপিএসের তথ্য এই ডিভাইসেই থাকে। তালিকায় না থাকা শহরের নাম Open-Meteo দিয়ে খোঁজা হয়।
+GPS stays on this device. City names are sent to Open-Meteo as you type for suggestions.|जीपीएस इसी फ़ोन पर रहता है। सुझावों के लिए लिखते समय शहर के नाम Open-Meteo को भेजे जाते हैं।|জিপিএস এই ডিভাইসেই থাকে। পরামর্শ দেখাতে টাইপ করার সময় শহরের নাম Open-Meteo-তে পাঠানো হয়।
 Use compass|कम्पास चालू करें|কম্পাস চালু করুন
 Stop compass|कम्पास बंद करें|কম্পাস বন্ধ করুন
 Point the top of your phone forward|फ़ोन का ऊपरी किनारा आगे रखें|ফোনের উপরের প্রান্ত সামনে রাখুন

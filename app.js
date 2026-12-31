@@ -211,22 +211,93 @@ $('here').onclick=()=>getFix(true)
 const places=[
  ['Kolkata',22.5726,88.3639,330,'Calcutta'],['Howrah',22.59,88.31,330,'হাওড়া','हावड़ा'],['Delhi',28.61,77.21,330,'New Delhi'],['Mumbai',19.08,72.88,330,'Bombay'],['Siliguri',26.73,88.43,330],['Dhaka',23.81,90.41,360],['Chattogram',22.36,91.78,360,'Chittagong'],['Durgapur',23.52,87.31,330,'দুর্গাপুর'],['Asansol',23.68,86.98,330,'আসানসোল'],['Bardhaman',23.23,87.86,330,'Burdwan','বর্ধমান'],['Digha',21.63,87.51,330,'দিঘা','দীঘা'],['Darjeeling',27.04,88.26,330,'দার্জিলিং'],['Puri',19.81,85.83,330,'পুরী'],['Kharagpur',22.35,87.23,330,'খড়গপুর'],['Bengaluru',12.97,77.59,330,'Bangalore'],['Chennai',13.08,80.27,330],['Hyderabad',17.385,78.49,330],['Patna',25.59,85.14,330],['Bhubaneswar',20.29,85.82,330],['New Jalpaiguri',26.68,88.44,330,'NJP'],['Pune',18.52,73.86,330],['Jaipur',26.91,75.79,330],['Varanasi',25.32,82.97,330],['Barasat',22.72,88.48,330],['Malda',25.01,88.14,330]
 ].map(([name,lat,lon,tz,...aliases])=>({name,lat,lon,tz,aliases:[name,...aliases,...Object.values(words[name]||{})].map(v=>v.toLowerCase())}))
-const stops={};let queryVersion=0
-function clearChoices(){queryVersion++;$('matches').replaceChildren();$('planMsg').textContent=''}
+const stops={}, matches=$('matches')
+let queryVersion=0, searchTimer, pendingSearch, activeStop, highlighted=-1
+function clearChoices(){
+ queryVersion++;clearTimeout(searchTimer);pendingSearch?.abort()
+ if(activeStop){
+  $(activeStop).setAttribute('aria-expanded','false')
+  $(activeStop).removeAttribute('aria-activedescendant')
+ }
+ activeStop=null;highlighted=-1
+ matches.replaceChildren();$('planMsg').textContent=''
+}
 function setStop(k,v){clearChoices();stops[k]=v;$(k).value=tr(v.name)}
-function suggestions(k,list){
- $('matches').replaceChildren()
- for(let item of list.slice(0,5)){
- const btn=document.createElement('button');btn.type='button';btn.textContent=tr(item.name)
- btn.onclick=()=>setStop(k,item);$('matches').append(btn)
+function suggestions(k,list,status=''){
+ activeStop=k;highlighted=-1
+ $(k).removeAttribute('aria-activedescendant')
+ $(k).setAttribute('aria-expanded',String(!!list.length))
+ $(k).closest('.cityField').append(matches)
+ matches.replaceChildren()
+ for(const item of list.slice(0,6)){
+  const btn=document.createElement('button')
+  btn.id='cityOption'+matches.childElementCount
+  btn.type='button';btn.tabIndex=-1;btn.setAttribute('role','option')
+  btn.textContent=tr(item.name)
+  btn.onmousedown=e=>e.preventDefault()
+  btn.onclick=()=>setStop(k,item)
+  matches.append(btn)
+ }
+ if(status){const msg=document.createElement('small');msg.textContent=tr(status);matches.append(msg)}
+ matches.scrollTop=0
+}
+async function searchCities(name){
+ const controller=pendingSearch=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),8500)
+ try{
+  const resp=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language='+lang+'&name='+encodeURIComponent(name),{signal:controller.signal})
+  if(!resp.ok)throw Error()
+  return ((await resp.json()).results||[]).map(p=>({name:[p.name,p.admin1,p.country_code].filter(Boolean).join(', '),lat:p.latitude,lon:p.longitude,zone:p.timezone}))
+ }finally{clearTimeout(timeout)}
+}
+function autocomplete(k){
+ clearChoices()
+ const name=$(k).value.trim().toLowerCase(), version=queryVersion
+ if(!name||stops[k])return
+ const local=places.filter(p=>p.aliases.some(a=>a.startsWith(name)))
+ suggestions(k,local,!local.length&&name.length>=3?'Searching…':'')
+ if(name.length<3)return
+ searchTimer=setTimeout(async()=>{
+  try{
+   const remote=await searchCities(name)
+   if(version!==queryVersion||highlighted>=0)return
+   const all=[...local]
+   for(const p of remote)if(!all.some(q=>Math.abs(q.lat-p.lat)<.05&&Math.abs(q.lon-p.lon)<.05&&q.name.split(',')[0].toLowerCase()===p.name.split(',')[0].toLowerCase()))all.push(p)
+   suggestions(k,all,all.length?'':'No places found. Try another name.')
+  }catch{
+   if(version===queryVersion&&!local.length)suggestions(k,[],'Try another city name or check your connection.')
+  }
+ },280)
+}
+for(const k of ['origin','dest']){
+ const input=$(k)
+ input.oninput=e=>{
+  if(k==='origin')geoId++
+  delete stops[k]
+  if(e.isComposing)clearChoices();else autocomplete(k)
+ }
+ input.oncompositionend=()=>autocomplete(k)
+ input.onfocus=()=>{if(!$('submitTrip').disabled)autocomplete(k)}
+ input.onclick=()=>{if(!activeStop&&!$('submitTrip').disabled)autocomplete(k)}
+ input.onkeydown=e=>{
+  if(activeStop!==k||e.isComposing)return
+  const options=matches.querySelectorAll('button')
+  if(e.key==='Escape'){e.preventDefault();clearChoices();return}
+  if(!options.length)return
+  if(e.key==='Enter'&&highlighted>=0){e.preventDefault();options[highlighted].click();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return
+  e.preventDefault()
+  highlighted=e.key==='ArrowDown'?(highlighted+1)%options.length:(highlighted<=0?options.length:highlighted)-1
+  options.forEach((o,i)=>o.setAttribute('aria-selected',String(i===highlighted)))
+  input.setAttribute('aria-activedescendant',options[highlighted].id)
+  options[highlighted].scrollIntoView({block:'nearest'})
  }
 }
-for(const k of ['origin','dest'])$(k).oninput=()=>{
- if(k==='origin')geoId++
- clearChoices();delete stops[k]
- let name=$(k).value.toLowerCase().trim()
- if(name.length>1)suggestions(k,places.filter(p=>p.aliases.some(a=>a.startsWith(name))))
+function dismissCities(e){
+ if(activeStop&&!matches.contains(e.target)&&e.target!==$(activeStop))clearChoices()
 }
+$('journey').addEventListener('pointerdown',dismissCities)
+$('journey').addEventListener('focusin',dismissCities)
 $('swap').onclick=()=>{clearChoices();[stops.origin,stops.dest]=[stops.dest,stops.origin];[$('origin').value,$('dest').value]=[$('dest').value,$('origin').value]}
 async function find(k){
  if(stops[k])return stops[k]
@@ -234,9 +305,9 @@ async function find(k){
  const localPlace=places.find(p=>p.aliases.includes(name.toLowerCase()))
  if(localPlace)return stops[k]=localPlace
  if(!name||name.length<2)throw Error()
- const resp=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language='+lang+'&name='+encodeURIComponent(name),{signal:AbortSignal.timeout(8500)})
- const list=(await resp.json()).results?.map(p=>({name:[p.name,p.admin1,p.country_code].filter(Boolean).join(', '),lat:p.latitude,lon:p.longitude,zone:p.timezone}))
- if(!list?.length||version!==queryVersion)throw Error()
+ const list=await searchCities(name)
+ if(version!==queryVersion)return null
+ if(!list.length)throw Error()
  if(list.length===1)return stops[k]=list[0]
  suggestions(k,list);$('planMsg').textContent=tr('Choose a city');return null
 }
@@ -276,7 +347,7 @@ function showReport(){
  }
 }
 $('plan').onsubmit=async e=>{
- e.preventDefault();clearChoices();$('submitTrip').disabled=true;$('planMsg').textContent=tr('Searching…')
+ e.preventDefault();clearChoices();const version=queryVersion;$('submitTrip').disabled=true;$('planMsg').textContent=tr('Searching…')
  try{
  const p=await find('origin');if(!p)return
  const q=await find('dest');if(!q)return
@@ -288,7 +359,7 @@ $('plan').onsubmit=async e=>{
  stopCompass();mode='route';clock=false;offset=z;t=new Date(wall-z*60000)
  x=p.lat;y=p.lon;cityKey=p.name;setHeading(directionOf(p,q));message()
  showReport();$('plan').hidden=true;$('tripDone').hidden=false
- }catch{$('planMsg').textContent=tr('Try another city name or check your connection.')}
+ }catch{if(version===queryVersion)$('planMsg').textContent=tr('Try another city name or check your connection.')}
  finally{$('submitTrip').disabled=false}
 }
 function openJourney(){
@@ -296,7 +367,7 @@ function openJourney(){
  if(!$('departure').value)$('departure').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)
  $('journey').showModal()
 }
-$('journey').onclose=()=>{queryVersion++;geoId++}
+$('journey').onclose=()=>{clearChoices();geoId++}
 function openSettings(){$('preferences').showModal()}
 function translate(l){
  lang=l;try{localStorage.setItem('sunLang',l)}catch{}
