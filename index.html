@@ -1,25 +1,33 @@
 <!doctype html><html lang="en"><head>
 <meta name="google-site-verification" content="1fZGOngyc10GhNji2FY5BHYm948zZkH_xOYJt2K5nAM" />
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SunSide – Find the Shady Side of Your Bus or Train</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SunSide | Find a Shaded Seat on Buses and Trains</title>
 <meta name="description" content="Choose a cooler window seat with SunSide. Enter your trip to compare sunlight on both sides of a bus or train, or follow the live compass as you travel.">
-<link rel="canonical" href="https://pratapzz.github.io/SunSide/">
+<link rel="canonical" href="https://sunside.pratappaul450.workers.dev/">
 <meta name="theme-color" content="#0b2b42">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SunSide">
-<meta property="og:title" content="SunSide – Find the shaded side of your bus or train">
+<meta property="og:title" content="SunSide | Find a Shaded Seat on Buses and Trains">
 <meta property="og:description" content="See which windows get sunlight, check your travel direction and preview the view from inside.">
-<meta property="og:url" content="https://pratapzz.github.io/SunSide/">
-<meta property="og:image" content="https://pratapzz.github.io/SunSide/images/preview.jpg">
+<meta property="og:url" content="https://sunside.pratappaul450.workers.dev/">
+<meta property="og:image" content="https://sunside.pratappaul450.workers.dev/images/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="SunSide">
 <link rel="icon" sizes="any" type="image/svg+xml" href="sun.svg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"SunSide","image":"https://pratapzz.github.io/SunSide/sun.svg","url":"https://pratapzz.github.io/SunSide/","description":"Find the shaded side of your bus or train using your location, time and direction of travel.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["en","hi","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Pratap Paul","url":"https://pratap-paul.pratappaul450.workers.dev/"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"SunSide","url":"https://sunside.pratappaul450.workers.dev/","inLanguage":["en","hi","bn"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SunSide","image":"https://sunside.pratappaul450.workers.dev/sun.svg","url":"https://sunside.pratappaul450.workers.dev/","description":"Find the shaded side of your bus or train using your location, time and direction of travel.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["en","hi","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Pratap Paul","url":"https://pratap-paul.pratappaul450.workers.dev/"}}
 </script>
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header><strong><svg viewBox="0 0 44 40" width="43"><path stroke="#fa9600" stroke-width="3.6" stroke-linecap="round" d="M22 3v4M9 8l3 3M35 8l-3 3M3 20h4m30 0h4"/><path fill="#ffac10" d="M10 24a12 12 0 0 1 24 0Z"/><path stroke="#113755" stroke-width="3.5" stroke-linecap="round" d="M4 28h36M11 34h22"/></svg>SunSide</strong><nav><button onclick="openJourney()"><i data-i="Route"></i>Trip</button><button aria-label="Settings" onclick="openSettings()"><i data-i="Settings2"></i></button></nav></header>
-<main>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="38" height="38" aria-hidden="true">
+<circle cx="48" cy="48" r="48" fill="#092e49"/>
+<path d="M48 13v8M23 24l6 6m44-6-6 6M13 47h7m56 0h7" stroke="#ffc440" stroke-width="7" stroke-linecap="round"/>
+<path d="M26 50a22 22 0 0 1 44 0Z" fill="#ffb521"/>
+<path d="M16 56h64v5H55c15 8-15 12 4 23H32c-5-14 32-15 16-23H16Z" fill="white"/>
+</svg>SunSide</strong><nav><button onclick="openJourney()"><i data-i="Route"></i>Trip</button><button aria-label="Settings" onclick="openSettings()"><i data-i="Settings2"></i></button></nav></header>
+<main data-nosnippet>
 <div class="tabs"><button id="bus" class="on"><i data-i="BusFront"></i>Bus</button><button id="train"><i data-i="TrainFront"></i>Train</button></div>
 <div id="sky"><div id="sun"></div></div>
 <div id="scene" aria-label="Interactive 3D vehicle"></div>
@@ -29,7 +37,7 @@
 <button id="scroll" onclick="document.querySelector('section').scrollIntoView({behavior:'smooth'})">Which side should I sit on?<i data-i="ChevronDown"></i></button>
 <button id="enter"><i data-i="Eye"></i>Look inside</button>
 <button id="live"><i data-i="LocateFixed"></i>Use my precise location</button><div id="summary"></div><div id="daybar"><button id="rise"><i data-i="Sunrise"></i>Sunrise</button><div class="rail"><div class="horizon"></div><div class="track"><div id="knob"><i data-i="Sun"></i></div></div><input id="hours" aria-label="Time of day" type="range" min="0" max="1439" value="930"></div><button id="setSun"><i data-i="Sunset"></i>Sunset</button></div></main>
-<section>
+<section data-nosnippet>
 <div class="answer" data-nosnippet><div class="seat"><i data-i="Armchair"></i></div><div aria-live="polite"><h1 id="result">Find the shaded side with SunSide</h1><div id="why"></div></div><aside><i data-i="Sun"></i><div>Sun position<strong id="solar"></strong></div></aside></div>
 <div id="report" hidden></div><div class="fields">
 <button onclick="place.showModal()"><i data-i="MapPin"></i><div>Location<strong id="city">Kolkata</strong></div><i data-i="ChevronDown"></i></button>
@@ -38,12 +46,12 @@
 </div>
 <div class="actions"><button id="geo"><i data-i="LocateFixed"></i>Use my location</button><button id="now"><i data-i="Clock3"></i>Now</button><button id="sensor"><i data-i="Navigation"></i>Use compass</button></div>
 </section>
-<footer id="note" role="status">Choose your location, time and direction.</footer><article><p>SunSide helps you choose a cooler window seat. Compare sunlight on both sides of your bus or train before you travel, then follow the compass as you ride.</p><button onclick="help.showModal()"><i data-i="CircleHelp"></i>How it works</button></article><div class="credit" data-nosnippet>Developed and maintained by <a href="https://pratap-paul.pratappaul450.workers.dev/" target="_blank" rel="noopener noreferrer">Pratap Paul</a></div>
+<footer data-nosnippet id="note" role="status">Choose your location, time and direction.</footer><article><p>SunSide helps you choose a cooler window seat. Compare sunlight on both sides of your bus or train before you travel, then follow the compass as you ride.</p><button onclick="help.showModal()"><i data-i="CircleHelp"></i>How it works</button></article><div class="credit" data-nosnippet>Developed and maintained by <a href="https://pratap-paul.pratappaul450.workers.dev/" target="_blank" rel="noopener noreferrer">Pratap Paul</a></div>
 <div id="inside" data-nosnippet hidden>
 <div id="cabHead"><button id="outside"><i data-i="X"></i>Outside</button><strong id="cabName"></strong></div>
 <div id="cabFoot"><div id="moves"><button id="prev" class="selected">Front</button><button id="next">Look back</button></div></div></div>
 <div role="status" id="toast" hidden></div>
-<dialog id="journey">
+<dialog data-nosnippet id="journey">
 <div class="mini"><i data-i="Route"></i>SunSide<button id="langBtn" onclick="openSettings()"><i data-i="Languages"></i>English</button></div>
 <h2>Where are you going?</h2>
 <form id="plan">
@@ -58,16 +66,16 @@
 <div id="tripDone" hidden><div id="tripSummary"></div><button class="apply" onclick="journey.close()">View trip</button></div>
 <button id="startCompass"><i data-i="Compass"></i>Use compass</button>
 </dialog>
-<dialog id="preferences"><h2>Settings</h2><label>Language<select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></label>
+<dialog data-nosnippet id="preferences"><h2>Settings</h2><label>Language<select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></label>
 <button id="prefCompass"><i data-i="Compass"></i>Use compass</button>
 <button onclick="help.showModal()"><i data-i="CircleHelp"></i>How it works</button>
 <button onclick="preferences.close()">Done</button></dialog>
-<dialog id="help"><h2>How it works</h2><select id="helpLanguage" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select>
+<dialog data-nosnippet id="help"><h2>How it works</h2><select id="helpLanguage" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select>
 <p>Enter your starting city, destination, departure and travel time. The trip estimate compares sunlight on each side along a direct path. Actual roads, tracks and shade may differ.</p>
 <p>Hold your phone flat with the top pointing forward. Enable the compass to follow turns. Tap the dial to set a direction yourself.</p>
 <p>Gold points to the sun. Green suggests where to sit. Drag the sun to preview daylight. Tap the vehicle to look inside.</p>
 <p>GPS stays on this device. Unmatched typed cities are searched with Open-Meteo.</p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo · GeoNames</a></dialog>
-<dialog id="place"><h2>Choose location</h2><div id="cities"></div><details><summary>Enter a different location</summary><form id="coordinates"><label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" required></label><button class="apply">Use location</button></form></details></dialog>
-<dialog id="timeBox"><h2>Trip time</h2><form id="schedule"><label id="zone"></label><input type="datetime-local" id="moment" required><button type="button" id="dawn">Preview sunrise</button><button class="apply">Set time</button></form></dialog>
-<dialog id="direction"><h2>Direction</h2><button id="sensor2"><i data-i="Compass"></i>Use compass</button><p id="dirNote"></p><h3 id="angle"></h3><input type="range" min="0" max="359" id="range"><div id="points"></div><button class="apply" id="setDir">Set direction</button></dialog>
+<dialog data-nosnippet id="place"><h2>Choose location</h2><div id="cities"></div><details><summary>Enter a different location</summary><form id="coordinates"><label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" required></label><button class="apply">Use location</button></form></details></dialog>
+<dialog data-nosnippet id="timeBox"><h2>Trip time</h2><form id="schedule"><label id="zone"></label><input type="datetime-local" id="moment" required><button type="button" id="dawn">Preview sunrise</button><button class="apply">Set time</button></form></dialog>
+<dialog data-nosnippet id="direction"><h2>Direction</h2><button id="sensor2"><i data-i="Compass"></i>Use compass</button><p id="dirNote"></p><h3 id="angle"></h3><input type="range" min="0" max="359" id="range"><div id="points"></div><button class="apply" id="setDir">Set direction</button></dialog>
 <script src="icons.js"></script><script src="suncalc.js"></script><script src="languages.js"></script><script src="app.js"></script><script type="module" src="view.js"></script></body></html>

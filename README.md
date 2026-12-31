@@ -2,7 +2,7 @@
 
 **Which window gets less sun?** Pick a bus or a Vande Bharat train, set your location and travel direction, then check the light before you choose a seat.
 
-[Open SunSide](https://pratapzz.github.io/SunSide/) · [Report a problem](https://github.com/pratapzz/SunSide/issues)
+[Open SunSide](https://sunside.pratappaul450.workers.dev/) · [Report a problem](https://github.com/pratapzz/SunSide/issues)
 
 ![SunSide showing sunlight and a suggested seat for a sample bus journey](images/preview.jpg)
 
@@ -29,7 +29,7 @@ These are illustrative cabins. Clouds, buildings, tinted glass, curtains, real s
 
 ## Privacy and requirements
 
-The location and heading calculations run in your browser. GPS coordinates stay local. When you submit a city outside the built-in list, the typed name is sent to [Open-Meteo](https://open-meteo.com/) for a GeoNames lookup. There is no analytics script. GitHub Pages serves the static files. No account or API key is required.
+The location and heading calculations run in your browser. GPS coordinates stay local. When you submit a city outside the built-in list, the typed name is sent to [Open-Meteo](https://open-meteo.com/) for a GeoNames lookup. There is no analytics script. Cloudflare serves the static files. No account or API key is required.
 
 Use a current browser with WebGL 2 for the 3D scene. Phone location and compass features require permission and compatible hardware. Manual controls are available.
 
@@ -43,6 +43,6 @@ cd SunSide
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-There is no build step. GitHub Pages serves the root of the main branch. The app bundles its JavaScript dependencies locally. See [third-party notices](licenses.txt) for Three.js, SunCalc and Lucide.
+There is no build step. Production uses Cloudflare Workers Static Assets. Run `sh publish.sh` with Wrangler installed and signed into the SunSide account to deploy. The app bundles its JavaScript dependencies locally. See [third-party notices](licenses.txt) for Three.js, SunCalc and Lucide.
 
 Developed and maintained by [Pratap Paul](https://pratap-paul.pratappaul450.workers.dev/).
